@@ -1,0 +1,153 @@
+@extends('layout')
+
+@section('title', 'Tambah Siswa')
+
+@section('content')
+<div class="mb-6 sm:mb-8">
+    <div class="flex items-center space-x-2 text-gray-600 mb-3 sm:mb-4 text-sm sm:text-base">
+        <a href="{{ route('siswa.index') }}" class="hover:text-blue-600">Siswa</a>
+        <span>/</span>
+        <span class="text-gray-900 font-medium">Tambah Siswa</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">Tambah Siswa Baru</h1>
+    <p class="text-sm sm:text-base text-gray-600 mt-1 sm:mt-2">Lengkapi data siswa di bawah ini</p>
+</div>
+
+<div class="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8">
+    <form action="{{ route('siswa.store') }}" method="POST" class="space-y-6">
+        @csrf
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="nama">
+                    <span class="flex items-center space-x-1">
+                        <span>Nama Lengkap</span>
+                        <span class="text-red-500">*</span>
+                    </span>
+                </label>
+                <input type="text" name="nama" id="nama" value="{{ old('nama') }}" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('nama')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="nisn">
+                    <span class="flex items-center space-x-1">
+                        <span>NISN</span>
+                        <span class="text-red-500">*</span>
+                    </span>
+                </label>
+                <input type="text" name="nisn" id="nisn" value="{{ old('nisn') }}" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('nisn')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="jk">
+                    <span class="flex items-center space-x-1">
+                        <span>Jenis Kelamin</span>
+                        <span class="text-red-500">*</span>
+                    </span>
+                </label>
+                <select name="jk" id="jk" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none bg-white">
+                    <option value="">Pilih Jenis Kelamin</option>
+                    <option value="L" {{ old('jk') === 'L' ? 'selected' : '' }}>Laki-laki</option>
+                    <option value="P" {{ old('jk') === 'P' ? 'selected' : '' }}>Perempuan</option>
+                </select>
+                @error('jk')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="tempat_lahir">
+                    <span class="flex items-center space-x-1">
+                        <span>Tempat Lahir</span>
+                        <span class="text-red-500">*</span>
+                    </span>
+                </label>
+                <input type="text" name="tempat_lahir" id="tempat_lahir" value="{{ old('tempat_lahir') }}" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('tempat_lahir')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="tanggal_lahir">
+                    <span class="flex items-center space-x-1">
+                        <span>Tanggal Lahir</span>
+                        <span class="text-red-500">*</span>
+                    </span>
+                </label>
+                <input type="date" name="tanggal_lahir" id="tanggal_lahir" value="{{ old('tanggal_lahir') }}" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('tanggal_lahir')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="nik">
+                    <span class="flex items-center space-x-1">
+                        <span>NIK</span>
+                        <span class="text-red-500">*</span>
+                    </span>
+                </label>
+                <input type="text" name="nik" id="nik" value="{{ old('nik') }}" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('nik')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-end gap-3 sm:gap-4 pt-4 sm:pt-6 border-t border-gray-200">
+            <a href="{{ route('siswa.index') }}" class="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-lg transition duration-200 text-center text-sm sm:text-base">
+                Batal
+            </a>
+            <button type="submit" class="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold rounded-lg shadow-lg transform hover:scale-105 transition duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Simpan Data</span>
+            </button>
+        </div>
+    </form>
+</div>
+@endsection
