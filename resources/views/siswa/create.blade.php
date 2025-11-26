@@ -135,6 +135,99 @@
                     </p>
                 @enderror
             </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="kelas">
+                    <span class="flex items-center space-x-1">
+                        <span>Kelas</span>
+                    </span>
+                </label>
+                <input type="text" name="kelas" id="kelas" value="{{ old('kelas') }}" placeholder="Contoh: 1A, 2B, 3C"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('kelas')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="alamat">
+                    <span class="flex items-center space-x-1">
+                        <span>Alamat</span>
+                    </span>
+                </label>
+                <textarea name="alamat" id="alamat" rows="3" placeholder="Masukkan alamat lengkap siswa"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">{{ old('alamat') }}</textarea>
+                @error('alamat')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="berat_badan">
+                    <span class="flex items-center space-x-1">
+                        <span>Berat Badan (kg)</span>
+                    </span>
+                </label>
+                <input type="text" name="berat_badan" id="berat_badan" value="{{ old('berat_badan') }}" placeholder="Contoh: 25"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('berat_badan')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="tinggi_badan">
+                    <span class="flex items-center space-x-1">
+                        <span>Tinggi Badan (cm)</span>
+                    </span>
+                </label>
+                <input type="text" name="tinggi_badan" id="tinggi_badan" value="{{ old('tinggi_badan') }}" placeholder="Contoh: 120"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
+                @error('tinggi_badan')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="status">
+                    <span class="flex items-center space-x-1">
+                        <span>Status</span>
+                    </span>
+                </label>
+                <select name="status" id="status"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none bg-white">
+                    <option value="aktif" {{ old('status', 'aktif') === 'aktif' ? 'selected' : '' }}>Aktif</option>
+                    <option value="pindah" {{ old('status') === 'pindah' ? 'selected' : '' }}>Pindah Sekolah</option>
+                </select>
+                @error('status')
+                    <p class="text-red-500 text-xs italic mt-1 flex items-center space-x-1">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ $message }}</span>
+                    </p>
+                @enderror
+            </div>
         </div>
 
         <div class="flex flex-col sm:flex-row justify-end gap-3 sm:gap-4 pt-4 sm:pt-6 border-t border-gray-200">

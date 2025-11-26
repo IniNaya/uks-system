@@ -12,7 +12,12 @@ class Siswa extends Model
         'jk',
         'tempat_lahir',
         'tanggal_lahir',
+        'kelas',
         'nik',
+        'alamat',
+        'berat_badan',
+        'tinggi_badan',
+        'status',
     ];
 
     public function kunjungans()

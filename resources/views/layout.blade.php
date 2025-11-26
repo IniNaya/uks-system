@@ -6,75 +6,64 @@
     <title>@yield('title', 'Sistem UKS')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
-    <!-- Navbar Modern -->
-    <nav class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-xl sticky top-0 z-50">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center py-4">
-                <div class="flex items-center space-x-3">
-                    <div class="bg-white bg-opacity-20 p-2 rounded-lg">
-                        <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                        </svg>
-                    </div>
-                    <a href="{{ route('siswa.index') }}" class="text-lg md:text-xl font-bold hover:text-blue-200 transition">
-                        <span class="hidden sm:inline">Sistem UKS</span>
-                        <span class="sm:hidden">UKS</span>
-                    </a>
-                </div>
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-6">
-                    <a href="{{ route('siswa.index') }}" class="hover:text-blue-200 transition font-medium flex items-center space-x-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <span>Siswa</span>
-                    </a>
-                    <a href="{{ route('kunjungan.index') }}" class="hover:text-blue-200 transition font-medium flex items-center space-x-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                        </svg>
-                        <span>Kunjungan</span>
-                    </a>
-                    <a href="{{ route('aturan.index') }}" class="hover:text-blue-200 transition font-medium flex items-center space-x-1">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <span>Aturan</span>
-                    </a>
-                </div>
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-white hover:bg-opacity-20 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+<body x-data="{ openSidebar: false }" 
+      :class="openSidebar ? 'overflow-hidden md:overflow-auto' : ''" 
+      @keydown.escape.window="openSidebar = false"
+      class="bg-gradient-to-br from-blue-50 via-white to-indigo-50 min-h-screen">
+    <!-- Top Navbar - Kompak -->
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm sticky top-0 z-40">
+        <div class="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
+            <button class="inline-flex items-center justify-center rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-white/60 hover:bg-white/20 transition-colors"
+                    @click="openSidebar = !openSidebar"
+                    aria-label="Toggle sidebar" 
+                    aria-controls="app-sidebar" 
+                    :aria-expanded="openSidebar.toString()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+            <a href="{{ auth()->check() ? route('siswa.index') : route('login') }}" class="flex items-center gap-2.5 text-lg font-semibold hover:text-blue-100 transition-colors focus:outline-none focus:ring-2 focus:ring-white/50 rounded-lg px-2 py-1">
+                <div class="bg-white/20 p-1.5 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                     </svg>
-                </button>
-            </div>
-            <!-- Mobile Menu -->
-            <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-white border-opacity-20 mt-2 pt-4">
-                <div class="flex flex-col space-y-3">
-                    <a href="{{ route('siswa.index') }}" class="hover:text-blue-200 transition font-medium flex items-center space-x-2 py-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <span>Siswa</span>
-                    </a>
-                    <a href="{{ route('kunjungan.index') }}" class="hover:text-blue-200 transition font-medium flex items-center space-x-2 py-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                        </svg>
-                        <span>Kunjungan</span>
-                    </a>
-                    <a href="{{ route('aturan.index') }}" class="hover:text-blue-200 transition font-medium flex items-center space-x-2 py-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <span>Aturan</span>
-                    </a>
+                </div>
+                <span class="hidden sm:inline">Sistem UKS</span>
+                <span class="sm:hidden">UKS</span>
+            </a>
+            
+            @auth
+            <div class="ml-auto flex items-center gap-2">
+                <div x-data="{ open: false }" class="relative">
+                    <button @click="open = !open" 
+                            class="rounded-full bg-white/10 px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-white/60 hover:bg-white/20 transition-colors"
+                            aria-label="User menu"
+                            aria-expanded="false">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </button>
+                    <div x-show="open" 
+                         x-transition
+                         @click.outside="open = false"
+                         class="absolute right-0 mt-2 w-48 rounded-lg bg-white text-gray-700 shadow-lg ring-1 ring-black/5 z-50">
+                        <div class="py-1">
+                            <a href="{{ route('profile.edit') }}" 
+                               class="block px-4 py-2 text-sm hover:bg-gray-50 transition-colors">
+                                Profil
+                            </a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" 
+                                        class="w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors">
+                                    Logout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
+            @endauth
         </div>
-    </nav>
+    </header>
 
     <!-- Flash Messages dengan Animasi -->
     @if(session('success'))
@@ -99,9 +88,120 @@
         </div>
     @endif
 
-    <!-- Main Content -->
-    <div class="container mx-auto px-3 sm:px-4 py-4 sm:py-8">
-        @yield('content')
+    <!-- Main Layout with Sidebar -->
+    <div class="relative md:grid md:grid-cols-[16rem_1fr]">
+        <!-- Overlay (mobile only) -->
+        <div x-show="openSidebar" 
+             x-transition:enter="transition-opacity duration-300"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition-opacity duration-300"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             class="fixed inset-0 bg-black/30 md:hidden z-40" 
+             @click="openSidebar = false" 
+             aria-hidden="true"></div>
+
+        <!-- Sidebar -->
+        <aside id="app-sidebar"
+               class="fixed md:sticky top-[56px] left-0 h-[calc(100vh-56px)] z-50 w-64 bg-white border-r border-gray-200 shadow-lg md:shadow-none
+                      transform transition-transform duration-300 ease-in-out"
+               :class="openSidebar ? 'translate-x-0' : '-translate-x-full md:translate-x-0'"
+               aria-label="Sidebar navigasi">
+            <div class="h-full flex flex-col px-5 py-4 gap-2 overflow-y-auto">
+                <!-- Header untuk mobile -->
+                <div class="flex items-center justify-between md:hidden mb-2 pb-2 border-b border-gray-200">
+                    <span class="text-sm font-medium text-gray-700">Menu</span>
+                    <button @click="openSidebar = false" 
+                            class="rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-400 hover:bg-gray-100 transition-colors" 
+                            aria-label="Tutup sidebar">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Navigation Items -->
+                <nav class="space-y-2">
+                    @php
+                        $currentRoute = request()->route()->getName();
+                    @endphp
+                    
+                    @can('view students')
+                    <a href="{{ route('siswa.index') }}"
+                       @click="if (window.innerWidth < 768) { openSidebar = false; }"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 {{ request()->routeIs('siswa.*') ? 'bg-blue-50 text-blue-600 font-medium border-l-4 border-blue-600' : 'text-gray-700 hover:bg-gray-50' }}"
+                       aria-current="{{ request()->routeIs('siswa.*') ? 'page' : 'false' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="{{ request()->routeIs('siswa.*') ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <span>Siswa</span>
+                    </a>
+                    @endcan
+                    
+                    @can('view visits')
+                    <a href="{{ route('kunjungan.index') }}"
+                       @click="if (window.innerWidth < 768) { openSidebar = false; }"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 {{ request()->routeIs('kunjungan.*') ? 'bg-blue-50 text-blue-600 font-medium border-l-4 border-blue-600' : 'text-gray-700 hover:bg-gray-50' }}"
+                       aria-current="{{ request()->routeIs('kunjungan.*') ? 'page' : 'false' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="{{ request()->routeIs('kunjungan.*') ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                        </svg>
+                        <span>Kunjungan</span>
+                    </a>
+                    @endcan
+                    
+                    @can('view rules')
+                    <a href="{{ route('aturan.index') }}"
+                       @click="if (window.innerWidth < 768) { openSidebar = false; }"
+                       class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 {{ request()->routeIs('aturan.*') ? 'bg-blue-50 text-blue-600 font-medium border-l-4 border-blue-600' : 'text-gray-700 hover:bg-gray-50' }}"
+                       aria-current="{{ request()->routeIs('aturan.*') ? 'page' : 'false' }}">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="{{ request()->routeIs('aturan.*') ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Aturan</span>
+                    </a>
+                    @endcan
+
+                    @role('admin')
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <div class="px-4 mb-2">
+                            <span class="text-xs uppercase tracking-wide text-gray-400 font-semibold">Admin</span>
+                        </div>
+                        @can('view users')
+                        <a href="{{ route('users.index') }}"
+                           @click="if (window.innerWidth < 768) { openSidebar = false; }"
+                           class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 {{ request()->routeIs('users.*') ? 'bg-blue-50 text-blue-600 font-medium border-l-4 border-blue-600' : 'text-gray-700 hover:bg-gray-50' }}"
+                           aria-current="{{ request()->routeIs('users.*') ? 'page' : 'false' }}">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                            <span>Pengguna</span>
+                        </a>
+                        @endcan
+                        @can('view roles')
+                        <a href="{{ route('roles.index') }}"
+                           @click="if (window.innerWidth < 768) { openSidebar = false; }"
+                           class="flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 {{ request()->routeIs('roles.*') ? 'bg-blue-50 text-blue-600 font-medium border-l-4 border-blue-600' : 'text-gray-700 hover:bg-gray-50' }}"
+                           aria-current="{{ request()->routeIs('roles.*') ? 'page' : 'false' }}">
+                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                            </svg>
+                            <span>Role & Izin</span>
+                        </a>
+                        @endcan
+                    </div>
+                    @endrole
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="min-h-[calc(100vh-56px)] md:col-start-2">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 py-6">
+                @yield('content')
+            </div>
+        </main>
     </div>
 
     <!-- Footer -->
@@ -125,13 +225,24 @@
         .animate-slide-down {
             animation: slide-down 0.3s ease-out;
         }
+        /* Hide scrollbar but keep functionality */
+        .overflow-y-auto::-webkit-scrollbar {
+            display: none;
+        }
+        .overflow-y-auto {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Hide horizontal scrollbar */
+        body {
+            overflow-x: hidden;
+        }
+        html {
+            overflow-x: hidden;
+        }
     </style>
-    <script>
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-button').addEventListener('click', function() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        });
-    </script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
 </html>

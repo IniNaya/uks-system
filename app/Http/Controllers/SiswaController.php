@@ -12,26 +12,68 @@ class SiswaController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Siswa::query();
+        $search = $request->string('search')->toString();
+        $perPage = (int) $request->integer('per_page', 10);
+        $sort = $request->string('sort', 'nama')->toString();
+        $dir = strtolower($request->string('dir', 'asc')->toString()) === 'desc' ? 'desc' : 'asc';
         
-        // Search by nama or NISN
-        if ($request->has('search') && $request->search) {
-            $search = $request->search;
-            $query->where(function($q) use ($search) {
-                $q->where('nama', 'like', '%' . $search . '%')
-                  ->orWhere('nisn', 'like', '%' . $search . '%');
-            });
-        }
+        // Whitelist kolom untuk sort
+        $sortable = [
+            'nama' => 'nama',
+            'nisn' => 'nisn',
+            'tgl_lahir' => 'tanggal_lahir',
+            'jenis_kelamin' => 'jk'
+        ];
+        $sortCol = $sortable[$sort] ?? 'nama';
         
-        // Per page option
-        $perPage = $request->get('per_page', 10);
+        // Validasi per_page
         if (!in_array($perPage, [10, 20, 50])) {
             $perPage = 10;
         }
         
-        $siswas = $query->latest()->paginate($perPage)->withQueryString();
+        $query = Siswa::query()
+            ->when($search, function ($q) use ($search) {
+                $q->where(function($subQ) use ($search) {
+                    $subQ->where('nama', 'like', "%{$search}%")
+                         ->orWhere('nisn', 'like', "%{$search}%");
+                });
+            })
+            ->where('status', 'aktif') // Hanya tampilkan siswa aktif secara default
+            ->orderBy($sortCol, $dir);
         
-        return view('siswa.index', compact('siswas'));
+        $siswa = $query->paginate($perPage)->appends([
+            'search' => $search,
+            'per_page' => $perPage,
+            'sort' => $sort,
+            'dir' => $dir,
+        ]);
+        
+        // Get all siswa for autocomplete
+        $allSiswas = Siswa::select('id', 'nama', 'nisn')->get();
+        
+        return view('siswa.index', compact('siswa', 'allSiswas', 'search', 'perPage', 'sort', 'dir', 'sortable'));
+    }
+
+    /**
+     * Get siswa data for autocomplete
+     */
+    public function autocomplete(Request $request)
+    {
+        $query = $request->get('q', '');
+        
+        if (strlen($query) < 1) {
+            return response()->json([]);
+        }
+        
+        $siswas = Siswa::select('id', 'nama', 'nisn')
+            ->where(function($q) use ($query) {
+                $q->where('nama', 'like', '%' . $query . '%')
+                  ->orWhere('nisn', 'like', '%' . $query . '%');
+            })
+            ->limit(10)
+            ->get();
+        
+        return response()->json($siswas);
     }
 
     /**
@@ -53,8 +95,18 @@ class SiswaController extends Controller
             'jk' => 'required|in:L,P',
             'tempat_lahir' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
+            'kelas' => 'nullable|string|max:10',
             'nik' => 'required|string|unique:siswas,nik',
+            'alamat' => 'nullable|string',
+            'berat_badan' => 'nullable|string|max:10',
+            'tinggi_badan' => 'nullable|string|max:10',
+            'status' => 'nullable|in:aktif,pindah',
         ]);
+
+        // Set default status jika tidak diisi
+        if (!isset($validated['status'])) {
+            $validated['status'] = 'aktif';
+        }
 
         Siswa::create($validated);
 
@@ -93,8 +145,18 @@ class SiswaController extends Controller
             'jk' => 'required|in:L,P',
             'tempat_lahir' => 'required|string|max:255',
             'tanggal_lahir' => 'required|date',
+            'kelas' => 'nullable|string|max:10',
             'nik' => 'required|string|unique:siswas,nik,' . $id,
+            'alamat' => 'nullable|string',
+            'berat_badan' => 'nullable|string|max:10',
+            'tinggi_badan' => 'nullable|string|max:10',
+            'status' => 'nullable|in:aktif,pindah',
         ]);
+
+        // Set default status jika tidak diisi
+        if (!isset($validated['status'])) {
+            $validated['status'] = 'aktif';
+        }
 
         $siswa->update($validated);
 
