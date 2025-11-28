@@ -7004,10 +7004,19 @@ class SiswaSeeder extends Seeder {
             ];
         }
 
+        // Pastikan semua data memiliki NIK (gunakan NISN jika NIK tidak ada)
+        $data = array_map(function($row) {
+            if (!isset($row['nik']) || empty($row['nik'])) {
+                $row['nik'] = $row['nisn'] ?? 'NIK' . time() . rand(1000, 9999);
+            }
+            return $row;
+        }, $data);
+
         // Upsert berdasarkan NISN agar idempotent
         foreach (array_chunk($data, 200) as $chunk) {
             foreach ($chunk as $row) {
                 if (!isset($row['nisn']) || empty($row['nisn'])) continue;
+                
                 Siswa::updateOrCreate(
                     ['nisn' => $row['nisn']],
                     $row
@@ -7054,6 +7063,7 @@ class SiswaSeeder extends Seeder {
             $mappedData = [
                 'nama' => $rowData['nama'] ?? '',
                 'nisn' => $rowData['nisn'] ?? '',
+                'nik' => $rowData['nik'] ?? $rowData['nisn'] ?? '', // Gunakan NIK dari CSV atau fallback ke NISN
                 'jk' => $rowData['jk'] ?? '', // jk di CSV -> jk di DB
                 'kelas' => $rowData['kelas'] ?? '',
                 'tempat_lahir' => $rowData['tempat_lahir'] ?? '',

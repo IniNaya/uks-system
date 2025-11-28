@@ -23,5 +23,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (\Spatie\Permission\Exceptions\UnauthorizedException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Anda tidak memiliki izin untuk mengakses halaman ini.',
+                ], 403);
+            }
+            
+            return redirect()->back()
+                ->with('error', 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+        });
     })->create();

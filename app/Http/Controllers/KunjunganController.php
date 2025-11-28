@@ -15,7 +15,7 @@ class KunjunganController extends Controller
      */
     public function index()
     {
-        $kunjungans = Kunjungan::with('siswa')->latest()->paginate(10);
+        $kunjungans = Kunjungan::with(['siswa', 'diagnosa'])->latest()->paginate(10);
         return view('kunjungan.index', compact('kunjungans'));
     }
 

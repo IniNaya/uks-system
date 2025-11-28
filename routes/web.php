@@ -23,45 +23,54 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Siswa routes
-    Route::middleware('permission:view students')->group(function () {
-        Route::get('/siswa', [SiswaController::class, 'index'])->name('siswa.index');
-        Route::get('/siswa/{siswa}', [SiswaController::class, 'show'])->name('siswa.show');
-        Route::get('/siswa/autocomplete', [SiswaController::class, 'autocomplete'])->name('siswa.autocomplete');
-    });
-    
+    // Siswa routes - Create routes harus diletakkan sebelum route dengan parameter
     Route::middleware('permission:manage students')->group(function () {
         Route::get('/siswa/create', [SiswaController::class, 'create'])->name('siswa.create');
         Route::post('/siswa', [SiswaController::class, 'store'])->name('siswa.store');
+    });
+    
+    Route::middleware('permission:view students')->group(function () {
+        Route::get('/siswa', [SiswaController::class, 'index'])->name('siswa.index');
+        Route::get('/siswa/autocomplete', [SiswaController::class, 'autocomplete'])->name('siswa.autocomplete');
+        Route::get('/siswa/{siswa}', [SiswaController::class, 'show'])->name('siswa.show');
+    });
+    
+    Route::middleware('permission:manage students')->group(function () {
         Route::get('/siswa/{siswa}/edit', [SiswaController::class, 'edit'])->name('siswa.edit');
         Route::patch('/siswa/{siswa}', [SiswaController::class, 'update'])->name('siswa.update');
         Route::delete('/siswa/{siswa}', [SiswaController::class, 'destroy'])->name('siswa.destroy');
     });
 
-    // Kunjungan routes
-    Route::middleware('permission:view visits')->group(function () {
-        Route::get('/kunjungan', [KunjunganController::class, 'index'])->name('kunjungan.index');
-        Route::get('/kunjungan/{kunjungan}', [KunjunganController::class, 'show'])->name('kunjungan.show');
-        Route::get('/kunjungan/export/excel', [KunjunganController::class, 'export'])->name('kunjungan.export');
-    });
-    
+    // Kunjungan routes - Create routes harus diletakkan sebelum route dengan parameter
     Route::middleware('permission:manage visits')->group(function () {
         Route::get('/kunjungan/create', [KunjunganController::class, 'create'])->name('kunjungan.create');
         Route::post('/kunjungan', [KunjunganController::class, 'store'])->name('kunjungan.store');
+    });
+    
+    Route::middleware('permission:view visits')->group(function () {
+        Route::get('/kunjungan', [KunjunganController::class, 'index'])->name('kunjungan.index');
+        Route::get('/kunjungan/export/excel', [KunjunganController::class, 'export'])->name('kunjungan.export');
+        Route::get('/kunjungan/{kunjungan}', [KunjunganController::class, 'show'])->name('kunjungan.show');
+    });
+    
+    Route::middleware('permission:manage visits')->group(function () {
         Route::get('/kunjungan/{kunjungan}/edit', [KunjunganController::class, 'edit'])->name('kunjungan.edit');
         Route::patch('/kunjungan/{kunjungan}', [KunjunganController::class, 'update'])->name('kunjungan.update');
         Route::delete('/kunjungan/{kunjungan}', [KunjunganController::class, 'destroy'])->name('kunjungan.destroy');
     });
 
-    // Aturan routes
+    // Aturan routes - Create routes harus diletakkan sebelum route dengan parameter
+    Route::middleware('permission:manage rules')->group(function () {
+        Route::get('/aturan/create', [AturanController::class, 'create'])->name('aturan.create');
+        Route::post('/aturan', [AturanController::class, 'store'])->name('aturan.store');
+    });
+    
     Route::middleware('permission:view rules')->group(function () {
         Route::get('/aturan', [AturanController::class, 'index'])->name('aturan.index');
         Route::get('/aturan/{aturan}', [AturanController::class, 'show'])->name('aturan.show');
     });
     
     Route::middleware('permission:manage rules')->group(function () {
-        Route::get('/aturan/create', [AturanController::class, 'create'])->name('aturan.create');
-        Route::post('/aturan', [AturanController::class, 'store'])->name('aturan.store');
         Route::get('/aturan/{aturan}/edit', [AturanController::class, 'edit'])->name('aturan.edit');
         Route::patch('/aturan/{aturan}', [AturanController::class, 'update'])->name('aturan.update');
         Route::delete('/aturan/{aturan}', [AturanController::class, 'destroy'])->name('aturan.destroy');
