@@ -179,6 +179,7 @@
                 <tr class="hover:bg-gray-50 transition-colors">
                     <td class="px-4 py-3 font-medium text-gray-800">{{ $row->nama }}</td>
                     <td class="px-4 py-3 text-gray-700">{{ $row->nisn }}</td>
+                    <td class="px-4 py-3 text-gray-700">{{ $row->kelas ?? '-' }}</td>
                     <td class="px-4 py-3 text-gray-700">{{ \Illuminate\Support\Carbon::parse($row->tanggal_lahir)->format('d/m/Y') }}</td>
                     <td class="px-4 py-3">
                         <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $row->jk === 'L' ? 'bg-blue-50 text-blue-700' : 'bg-pink-50 text-pink-700' }}">
@@ -196,7 +197,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="px-4 py-6 text-center text-gray-500">Belum ada data siswa.</td>
+                    <td colspan="6" class="px-4 py-6 text-center text-gray-500">Belum ada data siswa.</td>
                 </tr>
             @endforelse
             </tbody>
