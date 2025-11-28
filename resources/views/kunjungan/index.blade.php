@@ -23,20 +23,20 @@
             <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 w-full">
                 <div>
                     <label class="block text-gray-700 text-xs sm:text-sm font-bold mb-2" for="start_date">Dari Tanggal</label>
-                    <input type="date" 
-                           id="start_date" 
+                    <input type="date"
+                           id="start_date"
                            class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
                 </div>
                 <div>
                     <label class="block text-gray-700 text-xs sm:text-sm font-bold mb-2" for="end_date">Sampai Tanggal</label>
-                    <input type="date" 
-                           id="end_date" 
+                    <input type="date"
+                           id="end_date"
                            class="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 outline-none">
                 </div>
             </div>
             <div class="flex gap-2 w-full md:w-auto">
-                <button type="button" 
-                        onclick="exportExcel()" 
+                <button type="button"
+                        onclick="exportExcel()"
                         class="flex-1 md:flex-none bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold py-2.5 sm:py-3 px-4 sm:px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-200 flex items-center justify-center space-x-2 text-sm sm:text-base">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -52,7 +52,11 @@
 <!-- Card View untuk Semua Device -->
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
     @forelse($kunjungans as $kunjungan)
-    <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden group">
+    <div class="rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border overflow-hidden group
+        @if($kunjungan->diagnosa && $kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-50 border-yellow-200
+        @elseif($kunjungan->diagnosa && $kunjungan->diagnosa->tingkat === 'berat') bg-red-50 border-red-200
+        @else bg-white border-gray-100
+        @endif">
         <!-- Header Card dengan Gradient -->
         <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-4 text-white">
             <div class="flex items-center justify-between mb-2">
@@ -132,9 +136,9 @@
                         <div class="flex items-center justify-between mb-1">
                             <p class="text-xs font-semibold text-green-700">Hasil Diagnosa</p>
                             <span class="px-2 py-0.5 text-xs font-semibold rounded-full
-                                @if($kunjungan->diagnosa->tingkat === 'ringan') bg-green-200 text-green-800
-                                @elseif($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-200 text-yellow-800
-                                @else bg-red-200 text-red-800
+                                @if($kunjungan->diagnosa->tingkat === 'ringan') bg-blue-200 text-blue-800
+                                @elseif($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-300 text-yellow-900
+                                @else bg-red-300 text-red-900
                                 @endif">
                                 {{ ucfirst($kunjungan->diagnosa->tingkat) }}
                             </span>
@@ -149,7 +153,7 @@
         <!-- Footer Card dengan Aksi -->
         <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-gray-100 bg-gray-50">
             <div class="flex items-center justify-between">
-                <a href="{{ route('kunjungan.show', $kunjungan->id) }}" 
+                <a href="{{ route('kunjungan.show', $kunjungan->id) }}"
                    class="flex items-center space-x-2 px-3 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-lg transition duration-200 shadow-sm hover:shadow-md">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -159,8 +163,8 @@
                 </a>
                 <div class="flex items-center space-x-2">
                     @can('manage visits')
-                    <a href="{{ route('kunjungan.edit', $kunjungan->id) }}" 
-                       class="p-2 text-green-600 hover:bg-green-50 rounded-lg transition" 
+                    <a href="{{ route('kunjungan.edit', $kunjungan->id) }}"
+                       class="p-2 text-green-600 hover:bg-green-50 rounded-lg transition"
                        title="Edit">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -169,9 +173,9 @@
                     <form action="{{ route('kunjungan.destroy', $kunjungan->id) }}" method="POST" class="inline">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" 
-                                class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition" 
-                                title="Hapus" 
+                        <button type="submit"
+                                class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition"
+                                title="Hapus"
                                 onclick="return confirm('Yakin ingin menghapus kunjungan ini?')">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -190,7 +194,7 @@
         </svg>
         <p class="text-gray-500 text-base sm:text-lg font-medium mb-4">Tidak ada data kunjungan</p>
         @can('manage visits')
-        <a href="{{ route('kunjungan.create') }}" 
+        <a href="{{ route('kunjungan.create') }}"
            class="inline-flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition duration-200">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -214,21 +218,21 @@
 function exportExcel() {
     const startDate = document.getElementById('start_date').value;
     const endDate = document.getElementById('end_date').value;
-    
+
     let url = '{{ route("kunjungan.export") }}';
     const params = new URLSearchParams();
-    
+
     if (startDate) {
         params.append('start_date', startDate);
     }
     if (endDate) {
         params.append('end_date', endDate);
     }
-    
+
     if (params.toString()) {
         url += '?' + params.toString();
     }
-    
+
     window.location.href = url;
 }
 </script>

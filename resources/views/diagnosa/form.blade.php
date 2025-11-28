@@ -53,14 +53,14 @@
                         <div class="flex items-center justify-between mb-2">
                             <span class="font-semibold text-gray-900 group-hover:text-blue-600 transition">{{ $aturan->nama_gejala }}</span>
                             <span class="text-xs px-3 py-1 rounded-full font-semibold
-                                @if($aturan->tingkat === 'ringan') bg-green-100 text-green-800
-                                @elseif($aturan->tingkat === 'sedang') bg-yellow-100 text-yellow-800
-                                @else bg-red-100 text-red-800
+                                @if($aturan->tingkat === 'ringan') bg-blue-100 text-blue-800
+                                @elseif($aturan->tingkat === 'sedang') bg-yellow-200 text-yellow-900
+                                @else bg-red-200 text-red-900
                                 @endif">
                                 {{ ucfirst($aturan->tingkat) }}
                             </span>
                         </div>
-                        <p class="text-xs text-gray-500 mb-1">{{ $aturan->kode_gejala }}</p>
+                        <p class="text-xs text-black mb-1 font-semibold">{{ $aturan->kode_gejala }}</p>
                         <p class="text-sm text-gray-600">{{ Str::limit($aturan->solusi, 80) }}</p>
                     </div>
                 </label>

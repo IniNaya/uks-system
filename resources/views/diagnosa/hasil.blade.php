@@ -32,7 +32,11 @@
 </div>
 
 <!-- Hasil Diagnosa -->
-<div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+<div class="rounded-xl shadow-lg p-8 mb-6
+    @if($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-50 border-2 border-yellow-200
+    @elseif($kunjungan->diagnosa->tingkat === 'berat') bg-red-50 border-2 border-red-200
+    @else bg-white border-2 border-gray-200
+    @endif">
     <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center space-x-2">
         <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -54,9 +58,9 @@
             <p class="text-gray-600 mb-2 font-semibold">Tingkat Keparahan</p>
             <div class="flex items-center space-x-4">
                 <span class="inline-block px-6 py-3 rounded-lg text-lg font-bold
-                    @if($kunjungan->diagnosa->tingkat === 'ringan') bg-green-100 text-green-800
-                    @elseif($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-100 text-yellow-800
-                    @else bg-red-100 text-red-800
+                    @if($kunjungan->diagnosa->tingkat === 'ringan') bg-blue-100 text-blue-800
+                    @elseif($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-200 text-yellow-900
+                    @else bg-red-200 text-red-900
                     @endif">
                     {{ ucfirst($kunjungan->diagnosa->tingkat) }}
                 </span>

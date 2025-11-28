@@ -32,7 +32,7 @@
             <div class="space-y-4">
                 <div>
                     <p class="text-sm text-gray-600 mb-1">Kode Gejala</p>
-                    <p class="text-lg font-semibold text-gray-900">{{ $aturan->kode_gejala }}</p>
+                    <p class="text-lg font-semibold text-black">{{ $aturan->kode_gejala }}</p>
                 </div>
                 <div>
                     <p class="text-sm text-gray-600 mb-1">Nama Gejala</p>
@@ -54,9 +54,9 @@
                 <div>
                     <p class="text-sm text-gray-600 mb-1">Tingkat Keparahan</p>
                     <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold
-                        @if($aturan->tingkat === 'ringan') bg-green-100 text-green-800
-                        @elseif($aturan->tingkat === 'sedang') bg-yellow-100 text-yellow-800
-                        @else bg-red-100 text-red-800
+                        @if($aturan->tingkat === 'ringan') bg-blue-100 text-blue-800
+                        @elseif($aturan->tingkat === 'sedang') bg-yellow-200 text-yellow-900
+                        @else bg-red-200 text-red-900
                         @endif">
                         {{ ucfirst($aturan->tingkat) }}
                     </span>

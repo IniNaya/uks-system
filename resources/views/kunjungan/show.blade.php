@@ -42,7 +42,11 @@
 </div>
 
 @if($kunjungan->diagnosa)
-<div class="bg-white shadow-md rounded-lg p-6 mb-6">
+<div class="shadow-md rounded-lg p-6 mb-6
+    @if($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-50 border-2 border-yellow-200
+    @elseif($kunjungan->diagnosa->tingkat === 'berat') bg-red-50 border-2 border-red-200
+    @else bg-white border-2 border-gray-200
+    @endif">
     <h2 class="text-2xl font-semibold mb-4">Hasil Diagnosa</h2>
     <div class="space-y-4">
         <div>
@@ -52,9 +56,9 @@
         <div>
             <p class="text-gray-600">Tingkat Keparahan</p>
             <span class="inline-block px-3 py-1 rounded-full text-sm font-semibold
-                @if($kunjungan->diagnosa->tingkat === 'ringan') bg-green-100 text-green-800
-                @elseif($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-100 text-yellow-800
-                @else bg-red-100 text-red-800
+                @if($kunjungan->diagnosa->tingkat === 'ringan') bg-blue-100 text-blue-800
+                @elseif($kunjungan->diagnosa->tingkat === 'sedang') bg-yellow-200 text-yellow-900
+                @else bg-red-200 text-red-900
                 @endif">
                 {{ ucfirst($kunjungan->diagnosa->tingkat) }}
             </span>
