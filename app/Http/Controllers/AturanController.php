@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Aturan;
+use App\Models\Obat;
 use Illuminate\Http\Request;
 
 class AturanController extends Controller
@@ -47,7 +48,7 @@ class AturanController extends Controller
      */
     public function show(string $id)
     {
-        $aturan = Aturan::findOrFail($id);
+        $aturan = Aturan::with('obats')->findOrFail($id);
         return view('aturan.show', compact('aturan'));
     }
 
@@ -90,5 +91,43 @@ class AturanController extends Controller
 
         return redirect()->route('aturan.index')
             ->with('success', 'Data aturan berhasil dihapus.');
+    }
+
+    /**
+     * Attach obat to aturan (add recommendation)
+     */
+    public function attachObat(Request $request, string $id)
+    {
+        $aturan = Aturan::findOrFail($id);
+        
+        $validated = $request->validate([
+            'obat_id' => 'required|exists:obats,id',
+            'keterangan' => 'nullable|string|max:500',
+        ]);
+
+        // Check if already attached
+        if (!$aturan->obats()->where('obat_id', $validated['obat_id'])->exists()) {
+            $aturan->obats()->attach($validated['obat_id'], [
+                'keterangan' => $validated['keterangan'] ?? null
+            ]);
+            
+            return redirect()->route('aturan.show', $id)
+                ->with('success', 'Obat berhasil ditambahkan ke rekomendasi.');
+        }
+
+        return redirect()->route('aturan.show', $id)
+            ->with('error', 'Obat sudah ada dalam rekomendasi.');
+    }
+
+    /**
+     * Detach obat from aturan (remove recommendation)
+     */
+    public function detachObat(string $id, string $obat_id)
+    {
+        $aturan = Aturan::findOrFail($id);
+        $aturan->obats()->detach($obat_id);
+
+        return redirect()->route('aturan.show', $id)
+            ->with('success', 'Obat berhasil dihapus dari rekomendasi.');
     }
 }

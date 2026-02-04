@@ -7,11 +7,14 @@ use App\Http\Controllers\AturanController;
 use App\Http\Controllers\DiagnosaController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ObatController;
+use App\Http\Controllers\StokController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     if (auth()->check()) {
-        return redirect()->route('siswa.index');
+        return redirect()->route('dashboard');
     }
     return redirect()->route('login');
 });
@@ -19,6 +22,8 @@ Route::get('/', function () {
 require __DIR__.'/auth.php';
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -74,6 +79,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/aturan/{aturan}/edit', [AturanController::class, 'edit'])->name('aturan.edit');
         Route::patch('/aturan/{aturan}', [AturanController::class, 'update'])->name('aturan.update');
         Route::delete('/aturan/{aturan}', [AturanController::class, 'destroy'])->name('aturan.destroy');
+        Route::post('/aturan/{aturan}/obat', [AturanController::class, 'attachObat'])->name('aturan.attach-obat');
+        Route::delete('/aturan/{aturan}/obat/{obat}', [AturanController::class, 'detachObat'])->name('aturan.detach-obat');
     });
 
     // Diagnosa routes (requires view visits permission)
@@ -81,6 +88,40 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/diagnosa/{kunjungan_id}', [DiagnosaController::class, 'index'])->name('diagnosa.form');
         Route::post('/diagnosa/proses/{kunjungan_id}', [DiagnosaController::class, 'proses'])->name('diagnosa.proses');
         Route::get('/diagnosa/hasil/{kunjungan_id}', [DiagnosaController::class, 'hasil'])->name('diagnosa.hasil');
+    });
+
+    // Obat routes - Create routes harus diletakkan sebelum route dengan parameter
+    Route::middleware('permission:manage medicines')->group(function () {
+        Route::get('/obat/create', [ObatController::class, 'create'])->name('obat.create');
+        Route::post('/obat', [ObatController::class, 'store'])->name('obat.store');
+    });
+    
+    Route::middleware('permission:view medicines')->group(function () {
+        Route::get('/obat', [ObatController::class, 'index'])->name('obat.index');
+        Route::get('/obat/{obat}', [ObatController::class, 'show'])->name('obat.show');
+    });
+    
+    Route::middleware('permission:manage medicines')->group(function () {
+        Route::get('/obat/{obat}/edit', [ObatController::class, 'edit'])->name('obat.edit');
+        Route::patch('/obat/{obat}', [ObatController::class, 'update'])->name('obat.update');
+        Route::delete('/obat/{obat}', [ObatController::class, 'destroy'])->name('obat.destroy');
+    });
+
+    // Stok routes - Create routes harus diletakkan sebelum route dengan parameter
+    Route::middleware('permission:manage medicines')->group(function () {
+        Route::get('/stok/create', [StokController::class, 'create'])->name('stok.create');
+        Route::post('/stok', [StokController::class, 'store'])->name('stok.store');
+    });
+    
+    Route::middleware('permission:view medicines')->group(function () {
+        Route::get('/stok', [StokController::class, 'index'])->name('stok.index');
+        Route::get('/stok/{stok}', [StokController::class, 'show'])->name('stok.show');
+    });
+    
+    Route::middleware('permission:manage medicines')->group(function () {
+        Route::get('/stok/{stok}/edit', [StokController::class, 'edit'])->name('stok.edit');
+        Route::patch('/stok/{stok}', [StokController::class, 'update'])->name('stok.update');
+        Route::delete('/stok/{stok}', [StokController::class, 'destroy'])->name('stok.destroy');
     });
 
     // Role & Permission Management (admin only)

@@ -25,4 +25,11 @@ class Aturan extends Model
         'gejala_kombinasi' => 'array',
         'kondisi_parameter' => 'array',
     ];
+
+    public function obats()
+    {
+        return $this->belongsToMany(Obat::class, 'aturan_obat')
+            ->withPivot('keterangan')
+            ->withTimestamps();
+    }
 }

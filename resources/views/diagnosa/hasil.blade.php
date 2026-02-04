@@ -87,6 +87,106 @@
                 </div>
             </div>
         </div>
+
+        <!-- Rekomendasi Obat -->
+        @if(isset($rekomendasiObat) && $rekomendasiObat->count() > 0)
+        <div>
+            <p class="text-gray-600 mb-2 font-semibold">Rekomendasi Obat</p>
+            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-lg border-l-4 border-purple-500">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white rounded-lg overflow-hidden">
+                        <thead class="bg-purple-100">
+                            <tr>
+                                <th class="py-3 px-4 text-left text-purple-800 font-semibold">No</th>
+                                <th class="py-3 px-4 text-left text-purple-800 font-semibold">Nama Obat</th>
+                                <th class="py-3 px-4 text-left text-purple-800 font-semibold">Satuan</th>
+                                <th class="py-3 px-4 text-left text-purple-800 font-semibold">Stok Tersedia</th>
+                                <th class="py-3 px-4 text-left text-purple-800 font-semibold">Keterangan</th>
+                                <th class="py-3 px-4 text-left text-purple-800 font-semibold">Dari Gejala</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            @foreach($rekomendasiObat as $index => $item)
+                            @php
+                                $obat = $item['obat'];
+                                $sisaStok = $obat->sisa_stok;
+                                $stokKritis = $sisaStok < 10; // Contoh: stok dianggap kritis jika kurang dari 10
+                            @endphp
+                        $stokBadge = $sisaStok < 10 ? 'bg-red-100 text-red-800 border-red-300' : ($sisaStok < 50 ? 'bg-yellow-100 text-yellow-800 border-yellow-300' : 'bg-green-100 text-green-800 border-green-300');
+                    @endphp
+                    <tr class="hover:bg-gray-50">
+                                <td class="py-4 px-4 text-gray-700">{{ $index + 1 }}</td>
+                                <td class="py-4 px-4">
+                                    <div class="font-medium text-gray-900">{{ $obat->nama }}</div>
+                                    <div class="text-sm text-gray-500">{{ $obat->kode_obat }}</div>
+                                </td>
+                                <td class="py-4 px-4 text-gray-700">{{ $obat->satuan }}</td>
+                                <td class="py-4 px-4">
+                                    <div class="flex items-center">
+                                        <div class="h-2.5 w-24 bg-gray-200 rounded-full mr-2">
+                                            @php
+                                                $percentage = $sisaStok > 0 ? min(100, ($sisaStok / 100) * 100) : 0;
+                                            @endphp
+                                            <div class="h-2.5 rounded-full {{ $stokKritis ? 'bg-red-500' : 'bg-green-500' }}" style="width: {{ $percentage }}%"></div>
+                                        </div>
+                                        <span class="text-sm font-medium {{ $stokKritis ? 'text-red-600' : 'text-gray-700' }}">
+                                            {{ $sisaStok }} {{ $obat->satuan }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ $stokKritis ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800' }}">
+                                        {{ $stokKritis ? 'Stok Menipis' : 'Stok Cukup' }}
+                                    </span>
+                                    @if($item['keterangan'])
+                                    <p class="text-sm text-gray-600 mt-1">{{ $item['keterangan'] }}</p>
+                                    @endif
+                                </td>
+                                <td class="py-4 px-4">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                        {{ $item['aturan'] }}
+                                    </span>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Informasi Tambahan -->
+                <div class="mt-4 p-4 bg-purple-50 rounded-lg border border-purple-100">
+                    <h4 class="text-sm font-semibold text-purple-800 mb-2">Keterangan:</h4>
+                    <ul class="text-xs text-purple-700 space-y-1">
+                        <li class="flex items-start">
+                            <svg class="h-4 w-4 text-purple-500 mr-1 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Obat akan diberikan sesuai dengan ketersediaan stok dan kebijakan petugas kesehatan</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-4 w-4 text-purple-500 mr-1 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Stok obat diperbarui secara real-time</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="h-4 w-4 text-purple-500 mr-1 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Untuk informasi lebih lanjut, silakan hubungi petugas kesehatan</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        @else
+        <div>
+            <p class="text-gray-600 mb-2 font-semibold">Rekomendasi Obat</p>
+            <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-gray-400">
+                <p class="text-gray-600">Belum ada rekomendasi obat untuk diagnosa ini. Silakan hubungi admin untuk menambahkan rekomendasi obat.</p>
+            </div>
+        </div>
+        @endif
     </div>
 </div>
 

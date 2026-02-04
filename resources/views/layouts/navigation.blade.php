@@ -14,87 +14,117 @@
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('siswa.index')" :active="request()->routeIs('siswa.index')">
                         {{ __('Dashboard') }}
-                    </x-nav-link>
-                </div>
-            </div>
+                    </x-nav-link><?php
 
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+                    namespace App\Http\Controllers;
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                        </button>
-                    </x-slot>
+                    use App\Models\Siswa;
+                    use App\Models\Kunjungan;
+                    use App\Models\Obat;
+                    use App\Models\Stok;
+                    use App\Models\Aturan;
+                    use App\Models\Diagnosa;
+                    use Illuminate\Http\Request;
+                    use Illuminate\Support\Facades\DB;
+                    use Carbon\Carbon;
 
-                    <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
-                        </x-dropdown-link>
+                    class DashboardController extends Controller
+                    {
+                        /**
+                         * Display the dashboard.
+                         */
+                        public function index()
+                        {
+                            // Statistik Cards
+                            $totalSiswa = Siswa::where('status', 'aktif')->count();
+                            $kunjunganHariIni = Kunjungan::whereDate('tanggal', today())->count();
+                            $kunjunganMingguIni = Kunjungan::whereBetween('tanggal', [
+                                Carbon::now()->startOfWeek(),
+                                Carbon::now()->endOfWeek()
+                            ])->count();
+                            $totalObat = Obat::count();
 
-                        <!-- Authentication -->
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
+                            // Menghitung stok obat dengan cara yang lebih efisien
+                            // Asumsi: tabel 'stoks' memiliki kolom 'jenis' ('masuk'/'keluar') dan 'jumlah'
+                            $obatWithStok = Obat::withSum(['stoks as stok_masuk' => fn($q) => $q->where('jenis', 'masuk')], 'jumlah')
+                                ->withSum(['stoks as stok_keluar' => fn($q) => $q->where('jenis', 'keluar')], 'jumlah')
+                                ->get()
+                                ->map(function ($obat) {
+                                    $obat->sisa_stok = ($obat->stok_masuk ?? 0) - ($obat->stok_keluar ?? 0);
+                                    return $obat;
+                                });
 
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
-                        </form>
-                    </x-slot>
-                </x-dropdown>
-            </div>
+                            $obatStokRendahCollection = $obatWithStok->where('sisa_stok', '<', 10);
+                            $obatStokRendah = $obatStokRendahCollection->count();
+                            $obatStokRendahList = $obatStokRendahCollection
+                                ->sortBy('sisa_stok')
+                                ->take(10);
 
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
+                            // Grafik Kunjungan Harian (7 hari terakhir)
+                            $hariIni = Carbon::today();
+                            $tujuhHariLalu = Carbon::today()->subDays(6);
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('siswa.index')" :active="request()->routeIs('siswa.index')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-        </div>
+                            $kunjunganHarian = [];
+                            $labelsHarian = [];
 
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
+                            for ($i = 6; $i >= 0; $i--) {
+                                $tanggal = Carbon::today()->subDays($i);
+                                $labelsHarian[] = $tanggal->format('d/m');
+                                $kunjunganHarian[] = Kunjungan::whereDate('tanggal', $tanggal)->count();
+                            }
 
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
+                            // Grafik Kunjungan Bulanan (6 bulan terakhir)
+                            $kunjunganBulanan = [];
+                            $labelsBulanan = [];
 
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
+                            for ($i = 5; $i >= 0; $i--) {
+                                $startMonth = Carbon::now()->subMonths($i)->startOfMonth();
+                                $endMonth = Carbon::now()->subMonths($i)->endOfMonth();
+                                // Format: Jan 2025, Feb 2025, etc
+                                $labelsBulanan[] = $startMonth->format('M Y');
+                                $kunjunganBulanan[] = Kunjungan::whereBetween('tanggal', [$startMonth, $endMonth])->count();
+                            }
 
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
-            </div>
-        </div>
-    </div>
-</nav>
+                            // Top 5 Penyakit dari Aturan (berdasarkan frekuensi di diagnosa)
+                            // Refactor: Menggunakan collection untuk query yang lebih bersih dan efisien
+                            $topPenyakit = Diagnosa::whereNotNull('hasil')->pluck('hasil')
+                                ->flatMap(function ($hasil) {
+                                    return explode(',', $hasil);
+                                })
+                                ->map(function ($gejala) {
+                                    $gejala = trim($gejala);
+                                    if (preg_match('/^(.+?)\s*\(/', $gejala, $matches)) {
+                                        return trim($matches[1]);
+                                    }
+                                    return !empty($gejala) ? $gejala : null;
+                                })
+                                ->filter()
+                                ->countBy()
+                                ->sortDesc()
+                                ->take(5)
+                                ->map(function ($total, $nama) {
+                                    return (object)['nama_gejala' => $nama, 'total' => $total];
+                                })->values();
+
+                            // Riwayat Kunjungan Terakhir
+                            $riwayatKunjungan = Kunjungan::with(['siswa', 'diagnosa'])
+                                ->latest('tanggal')
+                                ->take(10)
+                                ->get();
+
+                            return view('dashboard.index', compact(
+                                'totalSiswa',
+                                'kunjunganHariIni',
+                                'kunjunganMingguIni',
+                                'totalObat',
+                                'obatStokRendah',
+                                'kunjunganHarian',
+                                'labelsHarian',
+                                'kunjunganBulanan',
+                                'labelsBulanan',
+                                'topPenyakit',
+                                'obatStokRendahList',
+                                'riwayatKunjungan'
+                            ));
+                        }
+                    }

@@ -23,6 +23,8 @@ class RolePermissionSeeder extends Seeder
             'manage visits',
             'view rules',
             'manage rules',
+            'view medicines',
+            'manage medicines',
             'view users',
             'manage users',
             'view roles',
@@ -47,6 +49,8 @@ class RolePermissionSeeder extends Seeder
             'view visits',
             'manage visits',
             'view rules',
+            'view medicines',
+            'manage medicines',
         ]);
 
         // Assign permissions to kepala_sekolah
@@ -54,6 +58,7 @@ class RolePermissionSeeder extends Seeder
             'view students',
             'view visits',
             'view rules',
+            'view medicines',
             'view users',
         ]);
 
